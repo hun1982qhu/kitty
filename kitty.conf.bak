@@ -25,7 +25,7 @@
 #:     italic_font      Operator Mono Book Italic
 #:     bold_italic_font Operator Mono Medium Italic
 
-font_size 13
+font_size 15
 # font_size 12
 # font_size 21
 # font_family          Maple Mono NF CN
@@ -1151,7 +1151,7 @@ inactive_tab_font_style italic
 
 #: The foreground and background colors.
 
-background_opacity 1
+background_opacity 0.8
 # background_opacity 1
 background_blur 30
 
@@ -2474,9 +2474,9 @@ map kitty_mod+f5 load_config_file
 #####################################################################
 
 # include theme_config/Adapta_Nokto_Maia.conf
-include theme_config/Adwaita_dark.conf
+# include theme_config/Adwaita_dark.conf
 # include theme_config/Alabaster_Dark.conf
-# include theme_config/'ANSI 1987.conf'
+include theme_config/'ANSI 1987.conf'
 # include theme_config/Aquarium_Dark.conf
 # include theme_config/Atelier_Cave_Dark.conf
 # include theme_config/Atelier_Forest_Dark.conf
@@ -2493,14 +2493,15 @@ include theme_config/Adwaita_dark.conf
 # {{{ custom_shaders配置
 #####################################################################
 
-custom_shaders clear-bloom cursor-trail-blaze dim-inactive-windows pond-ripple
+# custom_shaders clear-bloom cursor-trail-blaze dim-inactive-windows pond-ripple
+custom_shaders cursor-trail-blaze dim-inactive-windows pond-ripple
 # custom_shaders inside-the-matrix
 
 #####################################################################
 # }}} custom_shaders配置
 
 # BEGIN_KITTY_FONTS
-font_family      family="JetBrainsMono Nerd Font Mono"
+font_family      family="Martian Mono"
 bold_font        auto
 italic_font      auto
 bold_italic_font auto
