@@ -72,3 +72,15 @@
 
 - 用户要求直接修改配置。已在 `include theme_config/Ayu_Mirage.conf` 之后添加 `active_tab_foreground #ffcc66`，使当前标签文字显示为与 Ayu Mirage 协调的金黄色；现有活动标签粗斜体样式保持不变。
 - Kitty 0.50.0 配置解析确认活动标签前景色为 RGB `(255, 204, 102)`、非活动标签前景色仍为 RGB `(217, 215, 206)`，`git diff --check` 通过。尚未在当前运行窗口中重载并做视觉确认。
+
+### 2026-12-18：讨论 macOS 与 Ubuntu 使用不同字号
+
+- 用户询问共享 Kitty 配置时能否在 macOS 和 Ubuntu 使用不同字体大小。
+- 现场确认主配置当前为 `font_size 14`；Kitty 提供特殊变量 `KITTY_OS`，可通过 `include os_config/${KITTY_OS}.conf` 分别加载 `macos` 或 `linux` 平台配置并覆盖字号。
+- 此次仅确认可行性，未修改配置；两个平台的目标字号尚未确定。
+
+### 2026-12-18：实施 macOS 与 Ubuntu 独立字号
+
+- 用户指定 macOS 字号为 16、Ubuntu 字号为 14。
+- 已在 `kitty.conf` 的字体设置处加入 `include os_config/${KITTY_OS}.conf`，新建 `os_config/macos.conf` 设置 `font_size 16`，新建 `os_config/linux.conf` 设置 `font_size 14`。
+- Kitty 0.50.0 解析验证：当前 Ubuntu 主配置字号为 14，两个平台文件单独解析分别为 14 和 16；`git diff --check` 通过。macOS 端尚未现场启动验证。
